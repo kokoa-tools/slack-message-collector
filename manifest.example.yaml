@@ -1,0 +1,40 @@
+# Slack App manifest for slack-collector.
+# Paste this into https://api.slack.com/apps -> Create New App -> From a manifest.
+# Then install to your workspace and invite the bot to channels you want to collect.
+
+display_information:
+  name: Slack Collector
+  description: Read-only archiver for channel messages, threads, reactions, files, and users.
+  background_color: "#2c2d30"
+
+features:
+  bot_user:
+    display_name: slack-collector
+    always_online: false
+
+oauth_config:
+  scopes:
+    bot:
+      # Read public channel messages
+      - channels:history
+      # Read private channel messages (only channels bot is invited to)
+      - groups:history
+      # List public channels
+      - channels:read
+      # List private channels the bot is in
+      - groups:read
+      # Resolve user IDs to names
+      - users:read
+      # Get email/display info on users (optional)
+      - users.profile:read
+      # Download attached files
+      - files:read
+      # Read emoji reactions
+      - reactions:read
+      # Workspace name/id (one-time metadata)
+      - team:read
+
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false

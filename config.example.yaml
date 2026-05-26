@@ -1,0 +1,40 @@
+# slack-collector configuration
+# Copy to config.yaml (or pass --config path) and edit channels.
+
+# Where SQLite DB and downloaded files live. Relative to repo root or absolute.
+data_dir: ./data
+
+# Download attached files (images, docs) to data_dir/files/...
+# Set to false to record only metadata (url_private) and skip binaries.
+download_files: true
+
+# When syncing replies, also re-fetch replies for threads whose latest_reply
+# is within this many days. Catches new replies posted to old threads.
+lookback_days: 30
+
+# Sleep between paginated history/replies calls to be polite to Slack.
+# Internal apps (Tier 3) can use ~0.5. Non-Marketplace apps (1 req/min) need ~65.
+rate_limit_sleep_sec: 1.0
+
+# How many times to retry on HTTP 429 before giving up.
+max_retry_count: 10
+
+# Channels to track. You can mix IDs (C0123ABC456) and names (general, ops).
+# Names are resolved to IDs once and stored. Use the IDs for clarity.
+channels:
+  - general
+  # - C0123456789
+
+# Optional: include the workspace info refresh in every sync.
+refresh_workspace: true
+
+# After each sync, look up info (display name, email, etc.) for users that
+# actually appeared in collected messages/reactions/edits but are not yet
+# in the users table. This is one users.info call per new user.
+refresh_users: true
+
+# Pre-fetch the ENTIRE workspace user directory via users.list before sync.
+# Default false: we only learn about users who actually wrote/reacted in the
+# channels you collect. Set to true only if you want every workspace member
+# in the users table even if they never posted.
+fetch_all_workspace_users: false
